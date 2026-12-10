@@ -15,15 +15,18 @@
 
 using namespace std;
 
+//Verifies if a port number is valid
 bool isValidPort(int port) {
     return port > 0 && port <= 65535;
 }
 
+//Verifies if an ip Address is valid
 bool isValidIp(const std::string& ip) {
     sockaddr_in sa;
     return inet_pton(AF_INET, ip.c_str(), &(sa.sin_addr)) == 1;
 }
 
+/// Converts a character array into a std::string while excluding null characters.
 string st_rem(char* word, size_t len) {
     string toAdd;
     for (int i = 0; i < len; i++) {
@@ -34,6 +37,8 @@ string st_rem(char* word, size_t len) {
     return toAdd;
 }
 
+/// Initializes Winsock, creates a TCP socket, and repeatedly attempts to
+/// establish a connection with the specified IP address and port.
 static SOCKET createSocket(string ip, int port=123) {
     WSADATA wsadata;
 
@@ -80,6 +85,8 @@ struct FileHeader {
 };
 
 // std::string (UTF-8) to std::wstring
+/// Converts a UTF-8 string into a wide-character string (UTF-16)
+/// for compatibility with Windows Unicode APIs.
 std::wstring toWide(const std::string& s)
 {
     if (s.empty()) return {};
@@ -94,6 +101,8 @@ struct SzHdr {
     uint64_t size;
 };
 
+/// Provides an interactive local command execution interface using
+/// ConsoleShell and displays the command exit code and captured output size.
 std::string execute()
 {
     ConsoleShell shell;
@@ -113,6 +122,8 @@ std::string execute()
     return 0;
 }
 
+/// Opens a local file in binary mode, sends its metadata to the connected
+/// socket, and transfers the file contents in chunks.
 void download(SOCKET sock, string filename) {
     ifstream file(filename, ios::binary | ios::ate);
     FileHeader hdr{};
@@ -166,6 +177,9 @@ void download(SOCKET sock, string filename) {
 
 }
 
+/// Creates a RemoteSession for the connected socket and executes
+/// the supplied command. If no command is provided, it receives
+/// one from the socket before starting the session.
 void shell(SOCKET sock, string data="") {
     RemoteSession session(sock);   // your server-side class
 
@@ -311,6 +325,8 @@ void processBtye(SOCKET sock) {
 
 }
 
+/// Displays an interactive menu, sends the user's selected message
+/// through the socket, and receives and displays the server's response.
 void menu(SOCKET sock) {
     std::string msg = "";
     char recieved[1025];
@@ -417,6 +433,11 @@ wchar_t wc = static_cast<wchar_t>('A');   // L'A'
 //    return 0;
 //}
 
+
+/// Entry point of the client application.
+/// Collects the server IP address and port, establishes a TCP connection,
+/// exchanges an initial message, processes incoming commands,
+/// and releases networking resources before exiting.
 int main()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
 {
     int port;
