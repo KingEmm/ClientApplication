@@ -12,7 +12,7 @@ The project currently contains a client application that connects to a compatibl
 
 **Security Notice:** This is an educational prototype, not a production-ready remote administration tool. Its authentication function is currently a placeholder, and network communication is not encrypted. It should only be tested in controlled environments with explicit authorization.
 
-[Software Demo Video](http://youtube.link.goes.here)
+[Software Demo Video](https://youtu.be/X1YoBP8e-kc?si=Qdr4HrNUKC9wi5_Z)
 
 # Development Environment
 
